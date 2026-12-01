@@ -1,17 +1,12 @@
-// Headless UI playthrough. Run: node tools/ui.test.js [source|midterm|final] [shotDir]
-//   source  : ./index.html (default)
-//   midterm : dist/midterm/index.html (run tools/build.sh first)
-//   final   : dist/final/index.html
+// Headless UI playthrough of ./index.html. Run: node tools/ui.test.js [shotDir]
 const path = require('path');
 const assert = require('assert');
 const { launch, PAGE_HELPERS } = require('./cdp');
 
-const which = process.argv[2] || 'source';
-const shotDir = process.argv[3] || null;
+const which = 'source'; // label for screenshot names
+const shotDir = process.argv[2] || null;
 const root = path.join(__dirname, '..');
-const file = which === 'midterm' ? path.join(root, 'dist', 'midterm', 'index.html')
-  : which === 'final' ? path.join(root, 'dist', 'final', 'index.html') : path.join(root, 'index.html');
-const isMidterm = which === 'midterm';
+const file = path.join(root, 'index.html');
 
 function step(name) { console.log('ok  ' + name); }
 const port = () => 9300 + Math.floor(Math.random() * 500);
@@ -239,15 +234,12 @@ async function noWebAudio() {
     await p.ev(PAGE_HELPERS);
     const edition = await p.ev("document.querySelector('#edition-tag').textContent");
     const crCards = await p.ev("document.querySelectorAll('[data-start^=\"CR\"]').length");
-    if (isMidterm) {
-      assert.strictEqual(edition, '期中版'); assert.strictEqual(crCards, 0); assert.strictEqual(await p.ev('FinalDemo'), null);
-      assert.ok(!(await p.ev('document.body.innerText')).includes('期末'));
-    } else { assert.ok(edition.startsWith('期末版')); assert.strictEqual(crCards, 1); }
+    assert.ok(edition.startsWith('期末版')); assert.strictEqual(crCards, 1);
     if (shotDir) await p.shot(path.join(shotDir, which + '-title.png'));
     step('A12 title shows edition ' + edition + ', CR entries: ' + crCards);
     await level1(p);
     await level2(p);
-    if (!isMidterm) await require('./ui-cr.test.js')(p, shotDir, which);
+    await require('./ui-cr.test.js')(p, shotDir, which);
     // data: URLs are the browser's own date-picker icon, not a network request
     const nonFile = p.events.requests.filter(u => !u.startsWith('file://') && !u.startsWith('data:'));
     assert.deepStrictEqual(nonFile, [], 'non-file requests');

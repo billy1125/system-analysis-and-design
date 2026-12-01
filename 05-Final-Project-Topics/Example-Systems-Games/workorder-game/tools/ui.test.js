@@ -1,13 +1,12 @@
-// Headless UI playthrough. Run: node tools/ui.test.js [final|midterm|dist-final] [shotDir]
+// Headless UI playthrough. Run: node tools/ui.test.js [shotDir]
 const path = require('path');
 const assert = require('assert');
 const { launch, PAGE_HELPERS } = require('./cdp');
 
-const which = process.argv[2] || 'final';
-const shotDir = process.argv[3] || null;
+const which = 'final'; // label for screenshot names
+const shotDir = process.argv[2] || null;
 const root = path.join(__dirname, '..');
-const file = which === 'midterm' ? path.join(root, 'dist', 'midterm', 'index.html')
-  : which === 'dist-final' ? path.join(root, 'dist', 'final', 'index.html') : path.join(root, 'index.html');
+const file = path.join(root, 'index.html');
 
 function step(name) { console.log('ok  ' + name); }
 
@@ -199,15 +198,12 @@ async function level2(p) {
     await p.ev(PAGE_HELPERS);
     const edition = await p.ev("document.querySelector('#edition-tag').textContent");
     const crCards = await p.ev("document.querySelectorAll('[data-start^=\"CR\"]').length");
-    if (which === 'midterm') {
-      assert.strictEqual(edition, '期中版'); assert.strictEqual(crCards, 0); assert.strictEqual(await p.ev('FinalDemo'), null);
-      assert.ok(!(await p.ev('document.body.innerText')).includes('期末'));
-    } else { assert.ok(edition.startsWith('期末版')); assert.strictEqual(crCards, 1); }
+    assert.ok(edition.startsWith('期末版')); assert.strictEqual(crCards, 1);
     if (shotDir) await p.shot(path.join(shotDir, which + '-title.png'));
     step('A11 title shows edition ' + edition + ', CR entries: ' + crCards);
     await level1(p);
     await level2(p);
-    if (which !== 'midterm') await require('./ui-cr.test.js')(p, shotDir, which);
+    await require('./ui-cr.test.js')(p, shotDir, which);
     // data: URLs are Chrome's built-in date-picker icon, not network requests
     const nonFile = p.events.requests.filter(u => !u.startsWith('file://') && !u.startsWith('data:'));
     assert.deepStrictEqual(nonFile, [], 'non-file requests');

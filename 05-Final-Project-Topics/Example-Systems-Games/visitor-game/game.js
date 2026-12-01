@@ -19,7 +19,7 @@ const EDITION = 'final'; // @@EDITION  build script sets 'midterm' for the midte
 const TILE = 40;
 const MAP_ROWS = [
   '####################',
-  '#C.T.RD......SSS...#',
+  '#CTR..D......SSS...#',
   '#.....K............F',
   '#.....K............F',
   '#.....K............#',
@@ -1833,8 +1833,8 @@ function renderHud() {
 
 const QUICK_SPOTS = {
   computer: { x: 1, y: 2, dir: 'up', label: '電腦' },
-  phone: { x: 3, y: 2, dir: 'up', label: '電話' },
-  rack: { x: 5, y: 2, dir: 'up', label: '證架' },
+  phone: { x: 2, y: 2, dir: 'up', label: '電話' },
+  rack: { x: 3, y: 2, dir: 'up', label: '證架' },
   counter: { x: 5, y: 3, dir: 'right', label: '櫃台' }
 };
 function renderQuick() {

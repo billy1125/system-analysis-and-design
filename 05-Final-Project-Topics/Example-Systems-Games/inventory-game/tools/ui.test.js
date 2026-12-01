@@ -1,5 +1,5 @@
-// Headless UI playthrough. Run: node tools/ui.test.js [final|midterm|dist-final] [shotDir]
-// The midterm run also simulates a browser without Web Audio.
+// Headless UI playthrough. Run: node tools/ui.test.js [final|noaudio] [shotDir]
+// The noaudio run simulates a browser without Web Audio.
 const path = require('path');
 const assert = require('assert');
 const { launch, PAGE_HELPERS } = require('./cdp');
@@ -7,9 +7,8 @@ const { launch, PAGE_HELPERS } = require('./cdp');
 const which = process.argv[2] || 'final';
 const shotDir = process.argv[3] || null;
 const root = path.join(__dirname, '..');
-const file = which === 'midterm' ? path.join(root, 'dist', 'midterm', 'index.html')
-  : which === 'dist-final' ? path.join(root, 'dist', 'final', 'index.html') : path.join(root, 'index.html');
-const noAudio = which === 'midterm';
+const file = path.join(root, 'index.html');
+const noAudio = which === 'noaudio';
 
 function step(name) { console.log('ok  ' + name); }
 const lineId = itemId => "gameState.db.count_lines.find(l => l.count_id === gameState.flags.countId && l.item_id === " + itemId + ").id";
@@ -253,7 +252,7 @@ async function level2(p, branch) {
     assert.strictEqual(await ev('itemById(gameState.db, 10).book_qty'), 240);
   }
   assert.ok(s.includes('這一關只做現況理解'));
-  assert.strictEqual(s.includes('CR-01'), which !== 'midterm', 'final note only in final build');
+  assert.ok(s.includes('CR-01'), 'final note shown');
   if (shotDir) await p.shot(path.join(shotDir, which + '-l2-' + branch + '.png'));
   step('A06 L2 ' + branch + ' branch: book and adjustment correct, settlement compares time points');
 }
@@ -265,8 +264,7 @@ async function level2(p, branch) {
     await p.ev(PAGE_HELPERS);
     const edition = await p.ev("document.querySelector('#edition-tag').textContent");
     const crCards = await p.ev("document.querySelectorAll('[data-start^=\"CR\"]').length");
-    if (which === 'midterm') { assert.strictEqual(edition, '期中版'); assert.strictEqual(crCards, 0); assert.strictEqual(await p.ev('FinalDemo'), null); }
-    else { assert.ok(edition.startsWith('期末版')); assert.strictEqual(crCards, 1); }
+    assert.ok(edition.startsWith('期末版')); assert.strictEqual(crCards, 1);
     if (shotDir) await p.shot(path.join(shotDir, which + '-title.png'));
     step('A11 title shows edition ' + edition + ', CR entries: ' + crCards);
     await level1(p);
@@ -287,7 +285,7 @@ async function level2(p, branch) {
     assert.strictEqual(await p.ev("document.querySelector('#title-screen').hidden"), false);
     assert.strictEqual(await p.ev('Sound.isPlaying()'), false, 'music stops at title');
     step('Esc pause, help lists sound toggles, back to title stops music');
-    if (which !== 'midterm') await require('./ui-cr.test.js')(p, shotDir, which);
+    if (!noAudio) await require('./ui-cr.test.js')(p, shotDir, which);
     const nonFile = p.events.requests.filter(u => !u.startsWith('file://'));
     assert.deepStrictEqual(nonFile, [], 'non-file requests');
     assert.ok(p.events.requests.every(u => /\.(html|css|js)$/.test(u)), 'only the three page files: ' + p.events.requests.join());

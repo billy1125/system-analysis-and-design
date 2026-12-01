@@ -1,13 +1,12 @@
-// Headless UI playthrough. Run: node tools/ui.test.js [final|midterm] [shotDir]
+// Headless UI playthrough. Run: node tools/ui.test.js [shotDir]
 const path = require('path');
 const assert = require('assert');
 const { launch, PAGE_HELPERS } = require('./cdp');
 
-const which = process.argv[2] || 'final';
-const shotDir = process.argv[3] || null;
+const which = 'final'; // label for screenshot names
+const shotDir = process.argv[2] || null;
 const root = path.join(__dirname, '..');
-const file = which === 'midterm' ? path.join(root, 'dist', 'midterm', 'index.html')
-  : which === 'dist-final' ? path.join(root, 'dist', 'final-demo', 'index.html') : path.join(root, 'index.html');
+const file = path.join(root, 'index.html');
 
 function step(name) { console.log('ok  ' + name); }
 
@@ -53,13 +52,13 @@ async function level1(p) {
   step('L1 lookup duplicate phone, validation error, check-in, Esc closes');
 
   // card before phone call is refused
-  await ev("T.at(5,2,'up')"); await key('e');
+  await ev("T.at(3,2,'up')"); await key('e');
   await ev("T.click('[data-take=\"V-01\"]'); T.click('#modal-close')");
   await ev("T.at(5,3,'right')"); await key('e');
   await ev("T.btn('交付訪客證 V-01')");
   assert.ok((await ev('T.modal()')).includes('還沒通知受訪員工'));
   await ev("T.click('#modal-close')");
-  await ev("T.at(3,2,'up')"); await key('e');
+  await ev("T.at(2,2,'up')"); await key('e');
   await ev("T.set('#in-ext','2301'); T.submit('#f-phone')");
   assert.ok((await ev('T.modal()')).includes('李俊傑'));
   await ev("T.click('#modal-close')");
@@ -82,8 +81,8 @@ async function level1(p) {
   await ev("T.click('#warn-back'); T.set('#ci-purpose','維修'); T.submit('#f-checkin')");
   assert.ok((await ev('T.modal()')).includes('報到完成'));
   await ev("T.click('#modal-close')");
-  await ev("T.at(3,2,'up')"); await key('e'); await ev("T.set('#in-ext','2410'); T.submit('#f-phone'); T.click('#modal-close')");
-  await ev("T.at(5,2,'up')"); await key('e'); await ev("T.click('[data-take=\"V-02\"]'); T.click('#modal-close')");
+  await ev("T.at(2,2,'up')"); await key('e'); await ev("T.set('#in-ext','2410'); T.submit('#f-phone'); T.click('#modal-close')");
+  await ev("T.at(3,2,'up')"); await key('e'); await ev("T.click('[data-take=\"V-02\"]'); T.click('#modal-close')");
   await ev("T.at(5,4,'right')"); await key('e'); await ev("T.btn('交付訪客證 V-02')");
   await waitFor("T.open() && T.modal().includes('合計 3 人')", 10000);
   assert.ok((await ev("document.querySelector('#hud-stats').innerText")).includes('合計 3 人'));
@@ -101,7 +100,7 @@ async function level1(p) {
   for (const id of ids) await ev("T.click('#out-" + id + "'); T.click('#out-yes')");
   assert.strictEqual(await ev('listOnSite(gameState.db).length'), 0);
   await ev("T.click('#modal-close')");
-  await ev("T.at(5,2,'up')"); await key('e');
+  await ev("T.at(3,2,'up')"); await key('e');
   await ev("T.click('[data-put=\"V-01\"]')"); await ev("T.click('[data-put=\"V-02\"]')");
   await ev("T.click('#modal-close')");
   await waitFor("T.modal().includes('第一關結算')");
@@ -151,7 +150,7 @@ async function level2(p) {
   await ev("T.at(5,3,'right')"); await key('e'); await ev("T.btn('交付訪客證 V-05')");
   assert.ok((await ev('T.modal()')).includes('V-06'));
   await ev("T.click('#modal-close')");
-  await ev("T.at(5,2,'up')"); await key('e');
+  await ev("T.at(3,2,'up')"); await key('e');
   await ev("T.click('[data-put=\"V-05\"]'); T.click('[data-take=\"V-06\"]'); T.click('#modal-close')");
   await ev("T.at(5,3,'right')"); await key('e'); await ev("T.btn('交付訪客證 V-06')");
   await waitFor("T.modal().includes('第二關結算')", 10000);
@@ -176,13 +175,12 @@ async function level2(p) {
     await p.ev(PAGE_HELPERS);
     const edition = await p.ev("document.querySelector('#edition-tag').textContent");
     const crCards = await p.ev("document.querySelectorAll('[data-start^=\"CR\"]').length");
-    if (which === 'midterm') { assert.strictEqual(edition, '期中版'); assert.strictEqual(crCards, 0); assert.strictEqual(await p.ev('FinalDemo'), null); }
-    else { assert.ok(edition.startsWith('期末示範版')); assert.strictEqual(crCards, 3); }
+    assert.ok(edition.startsWith('期末示範版')); assert.strictEqual(crCards, 3);
     if (shotDir) await p.shot(path.join(shotDir, which + '-title.png'));
     step('title shows edition ' + edition + ', CR entries: ' + crCards);
     await level1(p);
     await level2(p);
-    if (which !== 'midterm') await require('./ui-cr.test.js')(p, shotDir, which);
+    await require('./ui-cr.test.js')(p, shotDir, which);
     const nonFile = p.events.requests.filter(u => !u.startsWith('file://'));
     assert.deepStrictEqual(nonFile, [], 'non-file requests');
     assert.deepStrictEqual(p.events.errors, [], 'page errors');

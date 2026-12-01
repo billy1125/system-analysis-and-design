@@ -26,7 +26,7 @@ module.exports = async function (p, shotDir, which) {
   const tabs = await ev("[...document.querySelectorAll('[data-tab]')].map(b => b.textContent).join()");
   assert.ok(!tabs.includes('預約'));
   await ev("T.click('#modal-close')");
-  await ev("T.at(3,2,'up')"); await key('e'); await ev("T.set('#in-ext','2301'); T.submit('#f-phone')");
+  await ev("T.at(2,2,'up')"); await key('e'); await ev("T.set('#in-ext','2301'); T.submit('#f-phone')");
   assert.ok((await ev('T.modal()')).includes('沒有人接'));
   await ev("T.click('#modal-close')");
   await ev("T.at(4,4,'up')");
@@ -49,11 +49,11 @@ module.exports = async function (p, shotDir, which) {
   await ev("T.click('#out-no')");
   assert.strictEqual(await ev('gameState.db.visits.find(v => v.id === 2).check_out_at'), null);
   await ev("T.click('#modal-close')");
-  await ev("T.at(5,2,'up')"); await key('e');
+  await ev("T.at(3,2,'up')"); await key('e');
   assert.strictEqual(await ev("document.querySelectorAll('[data-take]').length"), 0, 'rack read-only');
   await ev("T.click('#modal-close')");
   await ev("T.at(17,4,'right')"); await key('e'); await ev("T.btn('結束對話')");
-  await ev("T.at(3,2,'up')"); await key('e'); await ev("T.set('#in-ext','2155'); T.submit('#f-phone'); T.click('#modal-close')");
+  await ev("T.at(2,2,'up')"); await key('e'); await ev("T.set('#in-ext','2155'); T.submit('#f-phone'); T.click('#modal-close')");
   assert.strictEqual(await ev('gameState.cr.stage'), 'request');
   await ev("T.at(8,3,'left')"); await key('e'); await ev("T.btn('開始需求釐清練習')");
   await exercise(ev, waitFor);
