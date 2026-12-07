@@ -2,7 +2,7 @@
 
 本檔為各章節投影片版本（`0X-XXX.slides.md`）的統一設計規範。投影片以 [Marp](https://marp.app/) 撰寫，在 VS Code 中安裝 Marp for VS Code 擴充套件即可預覽與匯出 PDF。
 
-製作新章節投影片時，複製 `reference/slides-template.slides.md` 作為起點，並依本檔調整內容。投影片是正文的濃縮版，正文的撰寫規範（用語、中英夾雜空白、粗體標記前後空白）同樣適用，見 `reference/chapter-writing-guide.md`；本檔只記錄投影片特有的規則。課程名稱、章節標題副標等隨課程而異的設定，見專案的 `CLAUDE.md`。
+製作新章節投影片時，複製 `reference/slides-template.slides.md` 作為起點，並依本檔調整內容。投影片是正文的濃縮版，正文的撰寫規範（用語、中英夾雜空白、粗體標記前後空白）同樣適用，見 `reference/chapter-writing-guide.md`；本檔只記錄投影片特有的規則。課程名稱、章節標題副標等隨課程而異的設定，見專案的 `AGENTS.md`。
 
 ## 一、Frontmatter
 
