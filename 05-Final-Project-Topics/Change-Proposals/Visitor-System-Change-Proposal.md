@@ -1,6 +1,8 @@
 # 工廠訪客進出登記系統：修改需求提案書
 
-> 老師提供一套已經在使用的[工廠訪客進出登記系統](../SAD-Visitor/README.md)，現在工廠提出三項新需求。請先操作系統、讀懂它現在怎麼運作，再想清楚系統要怎麼改，寫成期末報告。
+> 老師提供一套已經在使用的[工廠訪客進出登記系統](../Example-Systems/SAD-Visitor/README.md)，現在工廠提出三項新需求。請先操作系統、讀懂它現在怎麼運作，再想清楚系統要怎麼改，寫成期末報告。
+>
+> 操作系統前，可以先玩情境模擬小遊戲[《今天誰還在廠》](https://billy1125.github.io/system-analysis-and-design/05-Final-Project-Topics/Example-Systems-Games/visitor-game/index.html)，在工作現場的情境裡走一遍。小遊戲只是參考，內容和系統或提案書不一樣時，以系統和提案書為準。
 >
 > 這套系統是期末的示範對象，**不列入抽籤**。照這份提案書寫完的成品見[期末範例報告](../../04-Final-Project-Example-Reports/Final-Phase-Sample-Report.md)。並且有三項修改需求，這是為了用來當成上課範例講解之用，各組的期末報告均只有一項修改需求完成。
 

@@ -1,6 +1,8 @@
 # 設備保養紀錄管理系統：修改需求提案書
 
-> 老師提供一套已經在使用的[設備保養紀錄管理系統](../SAD-Maintenance/README.md)，現在工廠提出一項新需求。請先操作系統、讀懂它現在怎麼運作，再想清楚系統要怎麼改，寫成期末報告。
+> 老師提供一套已經在使用的[設備保養紀錄管理系統](../Example-Systems/SAD-Maintenance/README.md)，現在工廠提出一項新需求。請先操作系統、讀懂它現在怎麼運作，再想清楚系統要怎麼改，寫成期末報告。
+>
+> 操作系統前，可以先玩情境模擬小遊戲[《下次保養是哪天》](https://billy1125.github.io/system-analysis-and-design/05-Final-Project-Topics/Example-Systems-Games/maintenance-game/index.html)，在工作現場的情境裡走一遍。小遊戲只是參考，內容和系統或提案書不一樣時，以系統和提案書為準。
 
 ---
 
