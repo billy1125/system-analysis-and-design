@@ -37,10 +37,10 @@
 
 ### 期中與期末報告
 
-| 階段 | 從這裡開始 | 內容 |
-|---|---|---|
-| 期中（系統分析） | [期中分析範例系統](03-Midterm-Project-Example-Systems/README.md) | 要分析的系統、範例報告與說明 |
-| 期末（系統分析與修改建議） | [期末題目](05-Final-Project-Topics/README.md) | 五題的既有系統與修改需求提案書；要交什麼與範例報告見[報告內容](00-Course-Introduction/Report-Contents.md)〈二〉 |
+| 階段 | 從這裡開始 | 範例報告 | 內容 |
+|---|---|---|---|
+| 期中（系統分析） | [期中分析範例系統](03-Midterm-Project-Example-Systems/README.md) | [範例報告](02-Midterm-Project-Example-Reports/Analysis-Phase-Sample-Report.md) | 要分析的系統、範例報告 |
+| 期末（系統分析與修改建議） | [期末題目、情境模擬小遊戲](05-Final-Project-Topics/README.md) |[範例報告](04-Final-Project-Example-Reports/Final-Phase-Sample-Report.md) | 五題的既有系統與修改需求提案書、情境模擬小遊戲、範例報告 |
 
 ### 教材正文
 
