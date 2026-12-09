@@ -17,7 +17,7 @@
 | [課程進度表](00-Course-Introduction/Course-Schedule.md) | 18 週的主題、報告日期與繳交期限 |
 | [分組規範](00-Course-Introduction/Group-Rules.md) | 組隊、分工紀錄與組員變動 |
 
-### 期中期末報告說明
+### 報告規範
 
 | 文件 | 內容 |
 |---|---|
@@ -28,19 +28,19 @@
 | [成績計算規範](00-Course-Introduction/Grading-Rules.md) | 學期成績與扣分怎麼算 |
 | [額外投入加分](00-Course-Introduction/Bonus-Rules.md) | 唯一的加分機制，不看不影響成績 |
 
+### 期中與期末報告題目
+
+| 階段 | 從這裡開始 | 範例報告 | 內容 |
+|---|---|---|---|
+| 期中 | [期中分析範例系統](03-Midterm-Project-Example-Systems/README.md) | [範例報告](02-Midterm-Project-Example-Reports/Analysis-Phase-Sample-Report.md) | 要分析的系統、範例報告 |
+| 期末 | [期末題目、情境模擬小遊戲](05-Final-Project-Topics/README.md) |[範例報告](04-Final-Project-Example-Reports/Final-Phase-Sample-Report.md) | 五題的既有系統與修改需求提案書、情境模擬小遊戲、範例報告 |
+
 ### 參考文件
 
 | 文件 | 內容 |
 |---|---|
 | [參考題庫](00-Course-Introduction/Question-Bank.md) | 口頭報告與個人訪談的提問方向 |
 | [課程規範理解測驗](00-Course-Introduction/Course-Rules-Quiz.md) | 自我檢核用的是非題，不計分、不繳交 |
-
-### 期中與期末報告
-
-| 階段 | 從這裡開始 | 範例報告 | 內容 |
-|---|---|---|---|
-| 期中（系統分析） | [期中分析範例系統](03-Midterm-Project-Example-Systems/README.md) | [範例報告](02-Midterm-Project-Example-Reports/Analysis-Phase-Sample-Report.md) | 要分析的系統、範例報告 |
-| 期末（系統分析與修改建議） | [期末題目、情境模擬小遊戲](05-Final-Project-Topics/README.md) |[範例報告](04-Final-Project-Example-Reports/Final-Phase-Sample-Report.md) | 五題的既有系統與修改需求提案書、情境模擬小遊戲、範例報告 |
 
 ### 教材正文
 
