@@ -2,7 +2,7 @@
 
 元智大學工業工程與管理學系「系統分析與設計」（課號 IE226，115-1）的課程規範與教材，以繁體中文撰寫、以 Markdown 維護。課程採專題導向，不考試，用兩份小組報告、一次個人訪談與一份個人報告檢核學習成果。授課老師、上課時間與聯絡方式見[SAD 課程介紹](00-Course-Introduction/Course-Introduction.md)。
 
-> **建議在第二週上課前，把〈基本規範〉與〈期中期末報告說明〉讀過一遍。**
+> **建議在第二週上課前，把〈基本規範〉與〈報告規範〉讀過一遍。**
 
 ---
 
@@ -46,21 +46,21 @@
 
 上課講的課文，依編號順序授課。哪一週講哪一章，見[課程進度表](00-Course-Introduction/Course-Schedule.md)。
 
-| # | 文件 | 內容 |
-|---|---|---|
-| 1 | [系統分析與設計導論](01-Course-Materials/01-Systems-and-Analysis.md) | 共同語彙、系統開發生命週期與方法論 |
-| 2 | [問題定義與現況分析](01-Course-Materials/02-Problem-Definition.md) | 問題定義、目標與成功指標 |
-| 3 | [使用者分析](01-Course-Materials/03-User-Analysis.md) | 利害關係人、需求收集、使用案例圖 |
-| 4 | [系統需求分析](01-Course-Materials/04-System-Requirements-Analysis.md) | 功能需求與非功能需求的寫法 |
-| 5 | [功能分析](01-Course-Materials/05-Functional-Analysis.md) | 系統邊界、功能分解與模組劃分 |
-| 6 | [行為建模](01-Course-Materials/06-Behavioral-Modeling.md) | 活動圖、循序圖、狀態機圖 |
-| 7 | [資料建模與資料庫設計](01-Course-Materials/07-Data-Modeling.md) | ERD、正規化、資料字典 |
-| 8 | [系統環境與架構](01-Course-Materials/08-System-Architecture.md) | 系統放在哪裡、和誰連 |
-| 9 | [修改需求與變更規格](01-Course-Materials/09-Change-Specification.md) | 遇到系統修改需求時怎麼處理：修改需求整理、差異分析、影響分析、修改後的需求與資料變更 |
-| 10 | [效益評估與上線準備](01-Course-Materials/10-Benefit-and-Go-Live.md) | 效益評估、作業衝擊、資料轉換與上線切換 |
-| 11 | [系統介面與資料交換設計](01-Course-Materials/11-System-Interface-and-Data-Exchange.md) | 系統之間的資料交換 |
-| 12 | [使用者介面設計](01-Course-Materials/12-UI-Design.md) | 從需求與流程推出畫面 |
-| 13 | [系統設計規格與追溯](01-Course-Materials/13-Design-Specification.md) | 修改建議書的結構、追溯鏈與測試案例 |
+| # | 文件 | 內容 | 投影片 |
+|---|---|---|---|
+| 1 | [系統分析與設計導論](01-Course-Materials/01-Systems-and-Analysis.md) | 共同語彙、系統開發生命週期與方法論 | — |
+| 2 | [問題定義與現況分析](01-Course-Materials/02-Problem-Definition.md) | 問題定義、目標與成功指標 | — |
+| 3 | [使用者分析](01-Course-Materials/03-User-Analysis.md) | 利害關係人、需求收集、使用案例圖 | — |
+| 4 | [系統需求分析](01-Course-Materials/04-System-Requirements-Analysis.md) | 功能需求與非功能需求的寫法 | — |
+| 5 | [功能分析](01-Course-Materials/05-Functional-Analysis.md) | 系統邊界、功能分解與模組劃分 | — |
+| 6 | [行為建模](01-Course-Materials/06-Behavioral-Modeling.md) | 活動圖、循序圖、狀態機圖 | — |
+| 7 | [資料建模與資料庫設計](01-Course-Materials/07-Data-Modeling.md) | ERD、正規化、資料字典 | — |
+| 8 | [系統環境與架構](01-Course-Materials/08-System-Architecture.md) | 系統放在哪裡、和誰連 | — |
+| 9 | [修改需求與變更規格](01-Course-Materials/09-Change-Specification.md) | 遇到系統修改需求時怎麼處理：修改需求整理、差異分析、影響分析、修改後的需求與資料變更 | [PDF](01-Course-Materials/ppt/第%209%20章%20修改需求與變更規格.pdf) |
+| 10 | [效益評估與上線準備](01-Course-Materials/10-Benefit-and-Go-Live.md) | 效益評估、作業衝擊、資料轉換與上線切換 | [PDF](01-Course-Materials/ppt/第%2010%20章%20效益評估與上線準備.pdf) |
+| 11 | [系統介面與資料交換設計](01-Course-Materials/11-System-Interface-and-Data-Exchange.md) | 系統之間的資料交換 | [PDF](01-Course-Materials/ppt/第%2011%20章%20系統介面與資料交換設計.pdf) |
+| 12 | [使用者介面設計](01-Course-Materials/12-UI-Design.md) | 從需求與流程推出畫面 | [PDF](01-Course-Materials/ppt/第%2012%20章%20使用者介面設計.pdf) |
+| 13 | [系統設計規格與追溯](01-Course-Materials/13-Design-Specification.md) | 修改建議書的結構、追溯鏈與測試案例 | [PDF](01-Course-Materials/ppt/第%2013%20章%20系統設計規格與追溯.pdf) |
 
 ---
 

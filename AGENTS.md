@@ -52,7 +52,7 @@
 
 ## 文件清單
 
-`00-Course-Introduction/` 的課程文件是同一套規則的不同切面。每份文件在自己的範圍內是事實來源，**其他文件一律引用而不重述**。`README.md` 把它們分成三類：`Course-Introduction.md`（含投影片）、`Course-Schedule.md` 與 `Group-Rules.md` 是「基本規範」，`Report-Contents.md`（含投影片）、`Report-Rules.md`、`Rubrics.md`、`Grading-Rules.md`、`Bonus-Rules.md` 是「期中期末報告說明」，其餘是「參考文件」。
+`00-Course-Introduction/` 的課程文件是同一套規則的不同切面。每份文件在自己的範圍內是事實來源，**其他文件一律引用而不重述**。`README.md` 把它們分成三類：`Course-Introduction.md`（含投影片）、`Course-Schedule.md` 與 `Group-Rules.md` 是「基本規範」，`Report-Contents.md`（含投影片）、`Report-Rules.md`、`Rubrics.md`、`Grading-Rules.md`、`Bonus-Rules.md` 是「報告規範」，其餘是「參考文件」。
 
 | 檔案 | 角色 | 密切關係 |
 |---|---|---|
@@ -74,8 +74,8 @@
 
 | 你做了什麼 | 還要一併更新 |
 |---|---|
-| 新增或更名課程規範文件 | `README.md`〈📚 這裡有哪些文件〉底下的〈基本規範〉〈期中期末報告說明〉〈參考文件〉三張表格之一，以及本檔〈文件連結慣例〉的連結標題對照表 |
-| 新增或更名範例報告 | 期中改 `03-Midterm-Project-Example-Systems/README.md`〈一〉的文件表，期末改 `00-Course-Introduction/Report-Contents.md`〈二〉的〈範例報告參考〉。`README.md` 只放〈期中與期末報告〉一張導引表，指向這兩份索引 |
+| 新增或更名課程規範文件 | `README.md`〈📚 這裡有哪些文件〉底下的〈基本規範〉〈報告規範〉〈參考文件〉三張表格之一，以及本檔〈文件連結慣例〉的連結標題對照表 |
+| 新增或更名範例報告 | 期中改 `03-Midterm-Project-Example-Systems/README.md`〈一〉的文件表，期末改 `00-Course-Introduction/Report-Contents.md`〈二〉的〈範例報告參考〉。`README.md` 只放〈期中與期末報告題目〉一張導引表，指向這兩份索引 |
 | 新增、更名或移除期中範例系統 | `03-Midterm-Project-Example-Systems/README.md`〈三〉的系統一覽，以及本檔〈資料夾架構〉表中 `03-Midterm-Project-Example-Systems/` 那一列的系統清單 |
 | 新增、更名或抽換期末題目 | `05-Final-Project-Topics/README.md`〈二〉的五題一覽與本檔〈資料夾架構〉表中 `05-Final-Project-Topics/` 那一列的系統清單；題目的系統資料夾與 `Change-Proposals/` 的修改需求提案書要一併新增或抽換 |
 | 收錄外部來源圖片 | `README.md`〈📄 授權與使用聲明〉的授權例外表，註明來源、作者與授權條款（依 `reference/chapter-writing-guide.md`〈六〉） |
