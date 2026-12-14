@@ -12,7 +12,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 |---|---|
 | [`../System-Specs/SAD-Visitor-Revised-system-spec.md`](../System-Specs/SAD-Visitor-Revised-system-spec.md) | 修改版與現行版的差異、實作細節、新增訊息 |
 | [`../System-Specs/SAD-Visitor-system-spec.md`](../System-Specs/SAD-Visitor-system-spec.md) | 沒有改動的部分，以現行版為準 |
-| [`../../04-Final-Project-Example-Reports/Final-Phase-Sample-Report.md`](../../04-Final-Project-Example-Reports/Final-Phase-Sample-Report.md) 第二部分 | 需求編號（FR-19～FR-26、BR-01～BR-08、NFR-07、NFR-08）、欄位字典、畫面設計圖、測試案例 TC-01～TC-17 |
+| [`../../04-Final-Project-Example-Reports/Final-Phase-Sample-Report.md`](../../04-Final-Project-Example-Reports/Final-Phase-Sample-Report.md) 第二部分 | 需求編號（FR-19～FR-26、BR-01～BR-08、NFR-07、NFR-08）、欄位字典、畫面設計圖、測試案例 TC-01～TC-21 |
 
 **修改版不可以改動現行版 `../SAD-Visitor/` 的任何檔案。** 兩者是給學生對照用的兩個版本。
 
@@ -31,7 +31,7 @@ PORT=8081 node server.js          # 換連接埠
 node scripts/create-db.js         # 產生種子資料庫；database.db 已存在時拒絕執行
 ```
 
-沒有自動化測試。驗證方式是啟動後用瀏覽器操作，或用 `fetch` 打 API，以範例報告〈12〉的 TC-01～TC-17 為準。**測試前先把整個資料夾複製到別處再跑**，不要在原地操作，否則會改到進版控的 `database.db`。
+沒有自動化測試。驗證方式是啟動後用瀏覽器操作，或用 `fetch` 打 API，以範例報告〈12〉的 TC-01～TC-21 為準。**測試前先把整個資料夾複製到別處再跑**，不要在原地操作，否則會改到進版控的 `database.db`。
 
 ## 架構
 
